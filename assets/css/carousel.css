@@ -1,0 +1,151 @@
+/* Partners Carousel – inherits the theme's font and text colour. */
+.pcar {
+	--pcar-gap: 24px;
+	--pcar-logo-h: 80px;
+	--pcar-accent: currentColor;
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+	/* Stop the track's content from inflating flex/grid parents (runaway width). */
+	contain: inline-size;
+}
+.pcar *,
+.pcar *::before,
+.pcar *::after { box-sizing: border-box; }
+
+.pcar--arrows { padding-left: 44px; padding-right: 44px; }
+
+.pcar-viewport {
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	touch-action: pan-y;
+	cursor: grab;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.pcar-viewport.is-dragging { cursor: grabbing; }
+
+.pcar-track {
+	display: flex;
+	flex-wrap: nowrap;
+	width: 0; /* slides overflow it; keeps intrinsic width from leaking to parents */
+	gap: var(--pcar-gap);
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+	will-change: transform;
+}
+.pcar-slide {
+	flex: 0 0 auto;
+	min-width: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+.pcar-slide::marker { content: none; }
+
+/* No-JS / pre-init fallback: a tidy wrapped grid of logos. */
+.pcar:not(.is-ready) .pcar-track { flex-wrap: wrap; justify-content: center; width: auto; }
+.pcar:not(.is-ready) .pcar-slide { flex-basis: 140px; }
+.pcar:not(.is-ready) .pcar-btn { display: none; }
+.pcar.is-static .pcar-track { justify-content: center; width: auto; }
+
+.pcar-item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: calc(var(--pcar-logo-h) + 32px);
+	padding: 16px;
+	border-radius: 6px;
+	text-decoration: none;
+	box-shadow: none;
+	color: inherit;
+}
+.pcar--border .pcar-item { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+a.pcar-item:focus-visible {
+	outline: 2px solid var(--pcar-accent);
+	outline-offset: 2px;
+}
+
+.pcar .pcar-logo {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: var(--pcar-logo-h);
+	object-fit: contain;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	transition: filter .3s ease, opacity .3s ease;
+	-webkit-user-drag: none;
+	pointer-events: none; /* lets the surrounding link/drag handle events */
+}
+.pcar--gray .pcar-logo { filter: grayscale(1); opacity: .75; }
+.pcar--gray .pcar-item:hover .pcar-logo,
+.pcar--gray a.pcar-item:focus-visible .pcar-logo { filter: none; opacity: 1; }
+
+/* Arrows */
+.pcar .pcar-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--pcar-accent);
+	cursor: pointer;
+	box-shadow: none;
+	transition: opacity .2s ease, background-color .2s ease;
+}
+.pcar .pcar-btn:hover { background: color-mix(in srgb, var(--pcar-accent) 12%, transparent); }
+.pcar .pcar-btn:focus-visible { outline: 2px solid var(--pcar-accent); outline-offset: 1px; }
+.pcar .pcar-btn[disabled] { opacity: .3; cursor: default; background: transparent; }
+.pcar .pcar-prev { left: 0; }
+.pcar .pcar-next { right: 0; }
+.pcar.is-static .pcar-btn,
+.pcar.is-static .pcar-dots { display: none; }
+
+/* Dots */
+.pcar-dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 14px;
+}
+.pcar .pcar-dot {
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--pcar-accent);
+	opacity: .25;
+	cursor: pointer;
+	transition: opacity .2s ease, transform .2s ease;
+}
+.pcar .pcar-dot:hover { opacity: .5; }
+.pcar .pcar-dot.is-active { opacity: 1; transform: scale(1.25); }
+.pcar .pcar-dot:focus-visible { outline: 2px solid var(--pcar-accent); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+	.pcar--arrows { padding-left: 34px; padding-right: 34px; }
+	.pcar .pcar-btn { width: 30px; height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pcar-track { transition: none !important; }
+}
